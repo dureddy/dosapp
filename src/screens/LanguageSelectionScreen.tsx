@@ -347,8 +347,8 @@ export default function LanguageSelectionScreen({
                 <ActivityIndicator
                   color={
                     theme.isDark
-                      ? '#10131A'
-                      : '#FFFFFF'
+                      ? theme.colors.onPrimary
+                      : theme.colors.onPrimary
                   }
                 />
               ) : (
@@ -379,8 +379,8 @@ export default function LanguageSelectionScreen({
                           ? theme.colors
                               .disabledText
                           : theme.isDark
-                            ? '#10131A'
-                            : '#FFFFFF'
+                            ? theme.colors.onPrimary
+                            : theme.colors.onPrimary
                       }
                     />
                   </View>

@@ -32,6 +32,7 @@ export interface AppTheme {
     elevatedSurface: string;
     primary: string;
     primarySoft: string;
+    onPrimary: string;
     accent: string;
     text: string;
     secondaryText: string;
@@ -44,6 +45,15 @@ export interface AppTheme {
     disabledBackground: string;
     disabledText: string;
     statusBar: string;
+    shadow: string;
+    errorSurface: string;
+    warningSurface: string;
+    successSurface: string;
+    whiteSurface: string;
+    overlayDark: string;
+    overlayLight: string;
+    successSoft: string;
+    warningSoft: string;
   };
 }
 
@@ -56,6 +66,7 @@ export const lightTheme: AppTheme = {
     elevatedSurface: '#FFFFFF',
     primary: '#17255F',
     primarySoft: '#EEF1FA',
+    onPrimary: '#FFFFFF',
     accent: '#D62035',
     text: '#172033',
     secondaryText: '#687188',
@@ -68,6 +79,15 @@ export const lightTheme: AppTheme = {
     disabledBackground: '#D9DEE8',
     disabledText: '#7C8597',
     statusBar: '#F4F6FA',
+    shadow: '#000000',
+    errorSurface: '#FFF0F0',
+    warningSurface: '#FFF7E6',
+    successSurface: '#E8F5E9',
+    whiteSurface: '#FFFFFF',
+    overlayDark: 'rgba(16,19,26,0.72)',
+    overlayLight: 'rgba(255,255,255,0.78)',
+    successSoft: 'rgba(21,122,70,0.10)',
+    warningSoft: 'rgba(168,97,0,0.10)',
   },
 };
 
@@ -80,6 +100,7 @@ export const darkTheme: AppTheme = {
     elevatedSurface: '#222938',
     primary: '#8EA8FF',
     primarySoft: '#242C40',
+    onPrimary: '#10131A',
     accent: '#FF6F7F',
     text: '#F4F6FA',
     secondaryText: '#AEB8C8',
@@ -92,6 +113,15 @@ export const darkTheme: AppTheme = {
     disabledBackground: '#303744',
     disabledText: '#7C879A',
     statusBar: '#10131A',
+    shadow: '#000000',
+    errorSurface: '#3B2427',
+    warningSurface: '#3A3020',
+    successSurface: '#1E3A29',
+    whiteSurface: '#FFFFFF',
+    overlayDark: 'rgba(16,19,26,0.72)',
+    overlayLight: 'rgba(255,255,255,0.78)',
+    successSoft: 'rgba(85,217,141,0.14)',
+    warningSoft: 'rgba(255,194,102,0.14)',
   },
 };
 

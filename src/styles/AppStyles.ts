@@ -25,12 +25,107 @@ export function createAppStyles(theme: AppTheme) {
       paddingBottom: 24,
     },
 
+    root: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+
+    header: {
+      backgroundColor: theme.colors.primary,
+      paddingHorizontal: 20,
+      paddingTop: 14,
+      paddingBottom: 13,
+    },
+
+    headerRow: {
+      minHeight: 38,
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+
+    backButton: {
+      width: 38,
+      height: 38,
+      borderRadius: 19,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginRight: 10,
+      backgroundColor: theme.colors.primarySoft,
+    },
+
+    backButtonText: {
+      color: theme.colors.onPrimary,
+      fontSize: 30,
+      lineHeight: 32,
+    },
+
+    headerTitle: {
+      flex: 1,
+      color: theme.colors.onPrimary,
+      fontSize: 20,
+      fontWeight: '800',
+    },
+
+    headerSubtitle: {
+      color: theme.colors.onPrimary,
+      opacity: 0.82,
+      fontSize: 13,
+      marginTop: 2,
+    },
+
+    tabBar: {
+      minHeight: 54,
+      flexDirection: 'row',
+      backgroundColor: theme.colors.surface,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.border,
+    },
+
+    tab: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderBottomWidth: 3,
+      borderBottomColor: 'transparent',
+    },
+
+    activeTab: {
+      borderBottomColor: theme.colors.primary,
+    },
+
+    tabText: {
+      color: theme.colors.secondaryText,
+      fontSize: 14,
+      fontWeight: '700',
+    },
+
+    activeTabText: {
+      color: theme.colors.primary,
+    },
+
+    content: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+
+    bareLayout: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+
     loadingContainer: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: theme.colors.background,
     },
+
+    cardText: {
+ color: theme.colors.text,
+ fontSize: 14,
+ marginTop: 4,
+},
+
 
     // =========================================================
     // Common branding styles
@@ -52,9 +147,7 @@ export function createAppStyles(theme: AppTheme) {
     },
 
     logoText: {
-      color: theme.isDark
-        ? '#10131A'
-        : '#FFFFFF',
+      color: theme.colors.onPrimary,
       fontSize: 24,
       fontWeight: '800',
       letterSpacing: 0.5,
@@ -264,9 +357,7 @@ export function createAppStyles(theme: AppTheme) {
     },
 
     primaryButtonText: {
-      color: theme.isDark
-        ? '#10131A'
-        : '#FFFFFF',
+      color: theme.colors.onPrimary,
       fontSize: 16,
       fontWeight: '800',
     },
@@ -279,6 +370,122 @@ export function createAppStyles(theme: AppTheme) {
       marginLeft: 10,
     },
 
+    card: {
+      backgroundColor: theme.colors.surface,
+      borderWidth: 1,
+      borderColor: theme.colors.border,
+      borderRadius: 16,
+      padding: 16,
+    },
+
+    cardTitle: {
+      color: theme.colors.text,
+      fontSize: 18,
+      lineHeight: 24,
+      fontWeight: '800',
+    },
+
+    sectionTitle: {
+      color: theme.colors.text,
+      fontSize: 18,
+      lineHeight: 24,
+      fontWeight: '800',
+    },
+
+    sectionSubtitle: {
+      color: theme.colors.secondaryText,
+      fontSize: 13,
+      lineHeight: 18,
+      marginTop: 4,
+    },
+
+    fieldLabel: {
+      color: theme.colors.text,
+      fontSize: 14,
+      lineHeight: 20,
+      fontWeight: '700',
+      marginBottom: 6,
+    },
+
+    dropdown: {
+      minHeight: 52,
+      borderWidth: 1,
+      borderColor: theme.colors.border,
+      borderRadius: 12,
+      backgroundColor: theme.colors.surface,
+      overflow: 'hidden',
+    },
+
+    input: {
+      minHeight: 52,
+      borderWidth: 1,
+      borderColor: theme.colors.border,
+      borderRadius: 12,
+      backgroundColor: theme.colors.surface,
+      color: theme.colors.text,
+      fontSize: 16,
+      paddingHorizontal: 14,
+    },
+
+    buttonText: {
+      color: theme.colors.onPrimary,
+      fontSize: 16,
+      fontWeight: '800',
+      textAlign: 'center',
+    },
+
+    successButton: {
+      backgroundColor: theme.colors.success,
+    },
+
+    dangerButton: {
+      backgroundColor: theme.colors.danger,
+    },
+
+    mutedText: {
+      color: theme.colors.secondaryText,
+      fontSize: 14,
+    },
+
+    operationContent: {
+      flex: 1,
+      padding: 16,
+    },
+
+    operationSubtitle: {
+      marginTop: 4,
+      marginBottom: 16,
+    },
+
+    operationButton: {
+      minHeight: 58,
+      marginBottom: 12,
+    },
+
+    operationIcon: {
+      color: theme.colors.onPrimary,
+      fontSize: 22,
+      marginRight: 10,
+    },
+
+    operationLabel: {
+      color: theme.colors.onPrimary,
+      fontSize: 16,
+    },
+
+    pickerText: {
+      color: theme.colors.text,
+      fontSize: 16,
+    },
+
+    signaturePreviewOffscreen: {
+      position: 'absolute',
+      width: 1,
+      height: 1,
+      left: -1000,
+      top: -1000,
+    },
+
     // =========================================================
     // Error styles
     // =========================================================
@@ -286,9 +493,7 @@ export function createAppStyles(theme: AppTheme) {
     errorContainer: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      backgroundColor: theme.isDark
-        ? '#3B2427'
-        : '#FFF0F0',
+      backgroundColor: theme.colors.errorSurface,
       borderWidth: 1,
       borderColor: theme.colors.danger,
       borderRadius: 12,
@@ -414,7 +619,7 @@ export function createAppStyles(theme: AppTheme) {
        * background. The card remains white in
        * Light and Dark modes.
        */
-      backgroundColor: '#FFFFFF',
+      backgroundColor: theme.colors.whiteSurface,
 
       borderWidth: 1,
       borderColor: theme.colors.border,
@@ -422,7 +627,7 @@ export function createAppStyles(theme: AppTheme) {
       overflow: 'hidden',
       padding: 4,
 
-      shadowColor: '#000000',
+      shadowColor: theme.colors.shadow,
       shadowOffset: {
         width: 0,
         height: 5,

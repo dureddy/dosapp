@@ -42,7 +42,7 @@ import {StartupService} from '../services/StartupService';
 import {LoginService} from '../services/LoginService';
 
 interface LoginScreenProps {
-  onLoginSuccess?: () => void;
+  onLoginSuccess?: (userInfo: any) => void;
   onChangeLanguage?: () => void;
   onOpenAppearance?: () => void;
   startupNotice?: string;
@@ -236,12 +236,14 @@ export default function LoginScreen({
       setIsSubmitting(true);
 
       try {
-        await LoginService.login(
-          userId,
-          password,
-          rememberMe,
-        );
-        onLoginSuccess?.();
+        const userInfo =
+  await LoginService.login(
+    userId,
+    password,
+    rememberMe,
+  );
+
+onLoginSuccess?.(userInfo);
       } catch (error) {
         setLoginError(
           error instanceof Error
@@ -631,8 +633,8 @@ export default function LoginScreen({
                     size={15}
                     color={
                       theme.isDark
-                        ? '#10131A'
-                        : '#FFFFFF'
+                        ? theme.colors.onPrimary
+                        : theme.colors.onPrimary
                     }
                     strokeWidth={3}
                   />
@@ -688,8 +690,8 @@ export default function LoginScreen({
                   size="small"
                   color={
                     theme.isDark
-                      ? '#10131A'
-                      : '#FFFFFF'
+                      ? theme.colors.onPrimary
+                      : theme.colors.onPrimary
                   }
                 />
               ) : (
@@ -698,8 +700,8 @@ export default function LoginScreen({
                     size={20}
                     color={
                       theme.isDark
-                        ? '#10131A'
-                        : '#FFFFFF'
+                        ? theme.colors.onPrimary
+                        : theme.colors.onPrimary
                     }
                     strokeWidth={2.3}
                   />
@@ -921,7 +923,7 @@ function createStyles(
       padding: compactHeight
         ? 16
         : 20,
-      shadowColor: '#000000',
+      shadowColor: theme.colors.shadow,
       shadowOffset: {
         width: 0,
         height: 5,
@@ -971,8 +973,8 @@ function createStyles(
 
     startupNotice: {
       backgroundColor: theme.isDark
-        ? '#3A3020'
-        : '#FFF7E6',
+        ? theme.colors.warningSurface
+        : theme.colors.warningSurface,
       borderWidth: 1,
       borderColor: theme.colors.warning,
       borderRadius: 11,
@@ -990,8 +992,8 @@ function createStyles(
 
     loginError: {
       backgroundColor: theme.isDark
-        ? '#3B2427'
-        : '#FFF0F0',
+        ? theme.colors.errorSurface
+        : theme.colors.errorSurface,
       borderWidth: 1,
       borderColor:
         theme.colors.danger,
@@ -1133,8 +1135,8 @@ function createStyles(
 
     loginButtonText: {
       color: theme.isDark
-        ? '#10131A'
-        : '#FFFFFF',
+        ? theme.colors.onPrimary
+        : theme.colors.onPrimary,
       fontSize: 16,
       lineHeight: 21,
       fontWeight: '800',

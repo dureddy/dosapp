@@ -4,10 +4,25 @@ import {
   AuthSessionService,
 } from './AuthSessionService';
 
+
 interface LoginResponse {
-  access_token: string;
-  token_type: string;
-  expires_in: number;
+  success: boolean;
+  message: string;
+
+  userId: string;
+  fullName: string;
+  emailId: string;
+
+  roleCode: string;
+  roleText: string;
+
+  accountId: string;
+
+  locationId: string;
+  locationName: string;
+
+  userName: string;
+  mobileNumber: string;
 }
 
 export class LoginError extends Error {
@@ -25,10 +40,10 @@ export class LoginError extends Error {
 
 class LoginServiceClass {
   async login(
-    email: string,
-    password: string,
-    rememberMe: boolean,
-  ): Promise<void> {
+  email: string,
+  password: string,
+  rememberMe: boolean,
+): Promise<any> {
     let response: Response;
 
     try {
@@ -53,7 +68,13 @@ class LoginServiceClass {
     }
 
     const responseBody: unknown =
-      await response.json().catch(() => null);
+  await response.json().catch(() => null);
+
+console.log('================ LOGIN RESPONSE ================');
+console.log('STATUS =', response.status);
+console.log('RESPONSE =', JSON.stringify(responseBody, null, 2));
+console.log('================================================');
+
 
     if (!response.ok) {
       throw new LoginError(
@@ -66,49 +87,53 @@ class LoginServiceClass {
     const loginResponse =
       this.parseLoginResponse(responseBody);
 
-    const session: AuthSession = {
-      accessToken: loginResponse.access_token,
-      tokenType: loginResponse.token_type,
-      expiresAt: new Date(
-        Date.now() + loginResponse.expires_in * 1000,
-      ).toISOString(),
-    };
+    
+    return loginResponse;
+  }
 
-    await AuthSessionService.saveSession(
-      email.trim(),
-      session,
-      rememberMe,
+ private parseLoginResponse(
+  payload: unknown,
+): LoginResponse {
+
+  if (
+    typeof payload !== 'object' ||
+    payload === null
+  ) {
+    throw new LoginError(
+      'DOS returned an invalid sign-in response.',
     );
   }
 
-  private parseLoginResponse(
-    payload: unknown,
-  ): LoginResponse {
-    if (
-      typeof payload !== 'object' ||
-      payload === null ||
-      !('access_token' in payload) ||
-      typeof payload.access_token !== 'string' ||
-      payload.access_token.length === 0 ||
-      !('token_type' in payload) ||
-      typeof payload.token_type !== 'string' ||
-      payload.token_type.length === 0 ||
-      !('expires_in' in payload) ||
-      typeof payload.expires_in !== 'number' ||
-      !Number.isFinite(payload.expires_in) ||
-      payload.expires_in <= 0
-    ) {
-      throw new LoginError(
-        'DOS returned an invalid sign-in response. Please try again later.',
-      );
-    }
+  const response = payload as any;
 
-    return {
-      access_token: payload.access_token,
-      token_type: payload.token_type,
-      expires_in: payload.expires_in,
-    };
+  if (!response.success || !response.user) {
+    throw new LoginError(
+      response.message || 'Login failed.',
+    );
   }
+
+  const user = response.user;
+
+  return {
+    success: response.success,
+    message: response.message,
+
+    userId: user.UserId,
+    fullName: user.FullName,
+    emailId: user.EmailId,
+
+    roleCode: user.RoleCode,
+    roleText: user.RoleText,
+
+    accountId: user.AccountId,
+
+    locationId: user.LocationId,
+    locationName: user.LocationName,
+
+    userName: user.UserName,
+    mobileNumber: user.MobileNumber,
+  };
+}
 
   private getResponseError(
     payload: unknown,

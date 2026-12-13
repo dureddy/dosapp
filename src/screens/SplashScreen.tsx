@@ -1972,11 +1972,11 @@ function createStyles(
       height: '100%',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: '#FFFFFF',
+      backgroundColor: theme.colors.whiteSurface,
       borderRadius: 20,
       overflow: 'hidden',
       padding: 3,
-      shadowColor: '#000000',
+      shadowColor: theme.colors.shadow,
       shadowOffset: {
         width: 0,
         height: 4,
@@ -2142,9 +2142,7 @@ function createStyles(
     },
 
     dosHubText: {
-      color: theme.isDark
-        ? '#10131A'
-        : '#FFFFFF',
+      color: theme.colors.onPrimary,
       fontSize: compactHeight
         ? 32
         : 39,
@@ -2157,8 +2155,8 @@ function createStyles(
 
     dosHubCaption: {
       color: theme.isDark
-        ? 'rgba(16,19,26,0.72)'
-        : 'rgba(255,255,255,0.78)',
+        ? theme.colors.overlayDark
+        : theme.colors.overlayLight,
       fontSize: 8,
       lineHeight: 12,
       fontWeight: '800',
@@ -2211,14 +2209,14 @@ function createStyles(
 
     checkStatusIconComplete: {
       backgroundColor: theme.isDark
-        ? 'rgba(85,217,141,0.14)'
-        : 'rgba(21,122,70,0.10)',
+        ? theme.colors.successSoft
+        : theme.colors.successSoft,
     },
 
     checkStatusIconUnavailable: {
       backgroundColor: theme.isDark
-        ? 'rgba(255,194,102,0.14)'
-        : 'rgba(168,97,0,0.10)',
+        ? theme.colors.warningSoft
+        : theme.colors.warningSoft,
     },
 
     checkStatusGlyph: {
@@ -2283,7 +2281,7 @@ function createStyles(
       borderRadius: 14,
       paddingHorizontal: 12,
       paddingVertical: 8,
-      shadowColor: '#000000',
+      shadowColor: theme.colors.shadow,
       shadowOffset: {
         width: 0,
         height: 3,
@@ -2390,7 +2388,7 @@ function createStyles(
       bottom: 0,
       width: 70,
       backgroundColor:
-        'rgba(255,255,255,0.42)',
+        theme.colors.overlayLight,
     },
 
     footer: {

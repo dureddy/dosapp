@@ -21,14 +21,7 @@ class DosApiClientClass {
       headers?: Record<string, string>;
     } = {},
   ): Promise<T> {
-    const session =
-      await AuthSessionService.getValidSession();
-
-    if (!session) {
-      throw new Error(
-        'The authentication session is missing or expired.',
-      );
-    }
+    
 
     const normalizedPath = path.replace(/^\/+/, '');
     const response = await fetch(
@@ -38,7 +31,6 @@ class DosApiClientClass {
         headers: {
           ...createDosApiHeaders(),
           ...options.headers,
-          Authorization: `${session.tokenType} ${session.accessToken}`,
         },
       },
     );
