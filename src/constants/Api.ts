@@ -1,5 +1,5 @@
 export const DOS_API_BASE_URL =
-  'https://dosin.apllogistics.com/api/';
+  'https://dosin.apllsa.com/api/';
 
 export const DOS_API_KEY_HEADER = 'DOSApiKey';
 

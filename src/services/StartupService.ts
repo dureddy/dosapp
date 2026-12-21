@@ -92,7 +92,9 @@ class StartupServiceClass {
   }
 
   async checkInternetConnectivity(): Promise<boolean> {
+    
     const networkState = await NetInfo.fetch();
+    console.log('NETWORK STATE =', JSON.stringify(networkState, null, 2));
 
     return (
       networkState.isConnected === true &&
@@ -101,67 +103,126 @@ class StartupServiceClass {
   }
 
   async checkApiReachability(): Promise<ApiReachabilityResult> {
-    const controller = new AbortController();
-    const timeout = setTimeout(
-      () => controller.abort(),
-      API_CHECK_TIMEOUT_MS,
+  // STEP 1: Test general HTTPS connectivity
+  try {
+    const testResponse = await fetch(
+      'https://www.google.com/generate_204',
     );
 
-    try {
-      const response = await fetch(
-        DOS_API_ENDPOINTS.appVersion,
-        {
-          method: 'GET',
-          headers: createDosApiHeaders(),
-          signal: controller.signal,
+    console.log(
+      'HTTPS TEST RESPONSE =',
+      testResponse.status,
+    );
+  } catch (error) {
+    console.error('HTTPS TEST ERROR:', error);
+  }
+
+  // STEP 2: Configure API request timeout
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+    () => controller.abort(),
+    API_CHECK_TIMEOUT_MS,
+  );
+
+  // STEP 3: Verify production API URL
+  console.log(
+    'STARTUP API URL =',
+    DOS_API_ENDPOINTS.appVersion,
+  );
+
+  try {
+    // STEP 4: Call production API
+    const response = await fetch(
+      DOS_API_ENDPOINTS.appVersion,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
         },
-      );
+        signal: controller.signal,
+      },
+    );
 
-      let versionInfo: AppVersionInfo | null = null;
-      let versionCheckFailed = true;
+    console.log(
+      'STARTUP API STATUS =',
+      response.status,
+    );
 
-      if (response.ok) {
-        let payload: unknown;
+    let versionInfo: AppVersionInfo | null = null;
+    let versionCheckFailed = true;
 
-        try {
-          payload = await response.json();
-        } catch {
-          payload = null;
-        }
+    // STEP 5: Read and validate API response
+    if (response.ok) {
+      let payload: unknown;
 
-        if (
-          typeof payload === 'object' &&
-          payload !== null &&
-          'latestVersion' in payload &&
-          typeof payload.latestVersion === 'string' &&
-          /^\d+(?:\.\d+)*$/.test(payload.latestVersion) &&
-          'forceUpdate' in payload &&
-          typeof payload.forceUpdate === 'boolean' &&
-          'message' in payload &&
-          typeof payload.message === 'string' &&
-          'playStoreUrl' in payload &&
-          typeof payload.playStoreUrl === 'string'
-        ) {
-          versionInfo = {
-            latestVersion: payload.latestVersion,
-            forceUpdate: payload.forceUpdate,
-            message: payload.message,
-            playStoreUrl: payload.playStoreUrl,
-          };
-          versionCheckFailed = false;
-        }
+      try {
+        payload = await response.json();
+
+        console.log(
+          'STARTUP API RESPONSE =',
+          JSON.stringify(payload, null, 2),
+        );
+      } catch (error) {
+        payload = null;
+
+        console.error(
+          'STARTUP API INVALID JSON:',
+          error,
+        );
       }
 
-      return {
-        reachable: response.status < 500,
-        statusCode: response.status,
-        versionInfo,
-        versionCheckFailed,
-      };
-    } finally {
-      clearTimeout(timeout);
+      if (
+        typeof payload === 'object' &&
+        payload !== null &&
+        'latestVersion' in payload &&
+        typeof payload.latestVersion === 'string' &&
+        /^\d+(?:\.\d+)*$/.test(payload.latestVersion) &&
+        'forceUpdate' in payload &&
+        typeof payload.forceUpdate === 'boolean' &&
+        'message' in payload &&
+        typeof payload.message === 'string' &&
+        'playStoreUrl' in payload &&
+        typeof payload.playStoreUrl === 'string'
+      ) {
+        versionInfo = {
+          latestVersion: payload.latestVersion,
+          forceUpdate: payload.forceUpdate,
+          message: payload.message,
+          playStoreUrl: payload.playStoreUrl,
+        };
+
+        versionCheckFailed = false;
+
+        console.log(
+          'STARTUP API VERSION CHECK SUCCESS',
+        );
+      }
     }
+
+    // STEP 6: Return API reachability result
+    return {
+      reachable: response.status < 500,
+      statusCode: response.status,
+      versionInfo,
+      versionCheckFailed,
+    };
+  } catch (error) {
+    console.error(
+      'STARTUP API URL:',
+      DOS_API_ENDPOINTS.appVersion,
+    );
+
+    console.error(
+      'STARTUP API ERROR:',
+      error,
+    );
+
+    throw error;
+  } finally {
+    clearTimeout(timeout);
   }
+}
 
   async getRememberMePreference(): Promise<boolean> {
     const value = await AsyncStorage.getItem(

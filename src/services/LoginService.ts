@@ -61,11 +61,14 @@ class LoginServiceClass {
           }),
         },
       );
-    } catch {
-      throw new LoginError(
-        'Unable to reach DOS. Check your internet connection and try again.',
-      );
-    }
+    } catch (error) {
+  console.error('LOGIN API URL:', DOS_API_ENDPOINTS.membershipLogin);
+  console.error('LOGIN NETWORK ERROR:', error);
+
+  throw new LoginError(
+    'Unable to reach DOS. Check your internet connection and try again.',
+  );
+}
 
     const responseBody: unknown =
   await response.json().catch(() => null);

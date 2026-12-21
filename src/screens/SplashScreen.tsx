@@ -899,7 +899,6 @@ export default function SplashScreen({
         try {
           const apiResult =
             await StartupService.checkApiReachability();
-
           isApiReachable = apiResult.reachable;
           statusCode = apiResult.statusCode;
           latestVersionInfo = apiResult.versionInfo;

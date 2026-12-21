@@ -1,1 +1,1 @@
-export const BASE_URL = "https://dosin.apllogistics.com/api";
+export const BASE_URL = "https://dosin.apllsa.com/api";
