@@ -11,7 +11,7 @@ import {LanguageService} from '../localization/LanguageService';
 import {SupportedLanguageCode} from '../localization/LanguageTypes';
 import {AuthSessionService} from './AuthSessionService';
 
-const API_CHECK_TIMEOUT_MS = 8000;
+const API_CHECK_TIMEOUT_MS = 20000;
 
 export interface StartupResult {
   showLanguageSelection: boolean;
@@ -212,6 +212,12 @@ class StartupServiceClass {
       'STARTUP API URL:',
       DOS_API_ENDPOINTS.appVersion,
     );
+
+    if (error instanceof Error && error.name === 'AbortError') {
+      console.error(
+        `STARTUP API TIMED OUT after ${API_CHECK_TIMEOUT_MS}ms`,
+      );
+    }
 
     console.error(
       'STARTUP API ERROR:',
