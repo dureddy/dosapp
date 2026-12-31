@@ -7,6 +7,8 @@ import {
  Alert,
  ScrollView,
  StyleSheet,
+ RefreshControl,
+ ActivityIndicator,
 } from 'react-native';
 
 import VendorService from '../../services/VendorService';
@@ -39,6 +41,50 @@ const VendorVehicleEditModule = ({
 
  const [remark, setRemark] =
    useState(selectedJob?.Remark || '');
+
+   const [refreshing, setRefreshing] = useState(false);
+
+
+   const onRefresh = async () => {
+  if (refreshing) {
+    return;
+  }
+
+  setRefreshing(true);
+
+  try {
+    console.log('REFRESHING VEHICLE DETAILS');
+
+    const latestJob = await VendorService.getJobDetails(
+      selectedJob.ID,
+      route.params?.userId,
+      route.params?.locationId,
+    );
+
+    if (!latestJob) {
+      throw new Error('No vehicle details returned');
+    }
+
+    setVehicleNo(latestJob.VehicleNo || '');
+    setCntrNo(latestJob.Cntr || '');
+    setDriverName(latestJob.DriverName || '');
+    setDriverContactNo(latestJob.DriverContactNo || '');
+    setDriverLicenceNo(latestJob.DriverLicenceNo || '');
+    setRemark(latestJob.Remark || '');
+
+    console.log('VEHICLE DETAILS REFRESHED');
+
+  } catch (error) {
+    console.log('VEHICLE REFRESH ERROR:', error);
+
+    Alert.alert(
+      'Refresh Failed',
+      'Unable to load latest vehicle details.',
+    );
+  } finally {
+    setRefreshing(false);
+  }
+};
 
  const saveVehicle = async () => {
    try {
@@ -77,10 +123,19 @@ const VendorVehicleEditModule = ({
 
  return (
    <ScrollView
-     style={{
-       flex: 1,
-       padding: 15,
-     }}>
+  style={{
+    flex: 1,
+    padding: 15,
+  }}
+  keyboardShouldPersistTaps="handled"
+  refreshControl={
+    <RefreshControl
+      refreshing={refreshing}
+      onRefresh={onRefresh}
+      colors={[theme.colors.primary]}
+      tintColor={theme.colors.primary}
+    />
+  }>
 
      <Text
        style={{

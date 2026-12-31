@@ -117,4 +117,17 @@ export interface TranslationValues {
     cancel: string;
     continue: string;
   };
+
+  navigation: {
+  settings: string;
+  language: string;
+  appearance: string;
+  logout: string;
+  operations: string;
+  indents: string;
+  loading: string;
+  unloading: string;
+  pod: string;
+  cartOperations: string;
+};
 }

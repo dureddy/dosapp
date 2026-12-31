@@ -11,6 +11,8 @@ import PODModule from '../components/modules/PODModule';
 import VendorVehicleModule from '../components/modules/VendorVehicleModule';
 import VendorVehicleEditModule from '../components/modules/VendorVehicleEditModule';
 import DriverModule from '../components/modules/DriverModule';
+import SteelagesLoadingModule from '../components/modules/SteelagesLoadingModule';
+import {useLanguage} from '../localization/LanguageContext';
 
 type ModuleName =
   | 'Menu'
@@ -23,7 +25,8 @@ type ModuleName =
   | 'DOSLoading'
   | 'VendorVehicle'
   | 'VendorVehicleEdit'
-  | 'Driver';
+  | 'Driver'
+    | 'SteelagesLoading';
 interface ModuleRoute {
   name: ModuleName;
   params: Record<string, any>;
@@ -41,6 +44,7 @@ const moduleTitles: Record<ModuleName, string> = {
   VendorVehicle: 'Vehicle Update',
   VendorVehicleEdit: 'Vehicle Assignment',
   Driver: 'Driver Dashboard',
+  SteelagesLoading: 'Steelages Loading',
 };
 
 const moduleSubtitles: Partial<Record<ModuleName, string>> = {
@@ -53,12 +57,20 @@ const moduleSubtitles: Partial<Record<ModuleName, string>> = {
   DeliverySuccess: 'The delivery has been recorded',
   VendorVehicle: 'Update vehicle information',
   VendorVehicleEdit: 'Update vehicle and driver details',
+  SteelagesLoading: 'Job Dispatch Loading',
 };
 
 const MainScreen = ({
-  
   sessionParams,
+  onLogout,
 }: any) => {
+  const {translations, languageCode} = useLanguage();
+  const translatedTitles: Partial<Record<ModuleName, string>> = {
+  Menu: translations.navigation.operations,
+  DOSLoading: translations.navigation.loading,
+  POD: translations.navigation.pod,
+};
+
   const roleCode = sessionParams?.roleCode || 'A';
 
 const isCustomer = roleCode === 'C';
@@ -100,7 +112,12 @@ const [activeRoute, setActiveRoute] =
   };
 
   const moduleNavigation = {navigate, replace, pop, goBack: () => pop()};
-  const moduleRoute = {params: activeRoute.params};
+  const moduleRoute = {
+  params: {
+    ...sessionParams,
+    ...activeRoute.params,
+  },
+};
 
   const selectTab = (tab: 'operations' | 'indents') => {
   if (isVendor) {
@@ -193,6 +210,14 @@ const [activeRoute, setActiveRoute] =
             route={moduleRoute}
           />
         );
+        case 'SteelagesLoading':
+  return (
+    <SteelagesLoadingModule
+      navigation={moduleNavigation}
+      route={moduleRoute}
+    />
+  );
+
       case 'POD':
         return (
           <PODModule
@@ -243,6 +268,7 @@ const [activeRoute, setActiveRoute] =
 
   return (
     <CommonLayout
+    onLogout={onLogout}
  isCustomer={isCustomer}
  title={
    isCustomer
@@ -251,7 +277,8 @@ const [activeRoute, setActiveRoute] =
      ? 'Vendor Portal'
      : isDriver
      ? 'Driver Portal'
-     : moduleTitles[activeRoute.name]
+     : translatedTitles[activeRoute.name] ??
+  moduleTitles[activeRoute.name]
  }
  subtitle={
    isCustomer

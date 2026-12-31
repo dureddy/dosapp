@@ -61,12 +61,9 @@ class LoginServiceClass {
           }),
         },
       );
-    } catch (error) {
-  console.error('LOGIN API URL:', DOS_API_ENDPOINTS.membershipLogin);
-  console.error('LOGIN NETWORK ERROR:', error);
-
+    } catch (error: any) {
   throw new LoginError(
-    'Unable to reach DOS. Check your internet connection and try again.',
+    `URL: ${DOS_API_ENDPOINTS.membershipLogin}\nError: ${error?.message || error}`
   );
 }
 

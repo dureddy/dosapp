@@ -7,7 +7,11 @@ import {en} from './en';
 
 type RegionalCopy = {
   productDescription: string;
+
+  navigation?: Partial<TranslationValues['navigation']>;
+
   languageSelection: [string, string, string];
+
   login: [
     string,
     string,
@@ -21,7 +25,15 @@ type RegionalCopy = {
     string,
     string,
   ];
-  splash: [string, string, string, string, string, string];
+
+  splash: [
+    string,
+    string,
+    string,
+    string,
+    string,
+    string,
+  ];
 };
 
 const regionalCopies: Partial<
@@ -174,6 +186,18 @@ const regionalCopies: Partial<
   },
   hi: {
     productDescription: 'घरेलू संचालन प्रणाली',
+    navigation: {
+  settings: 'सेटिंग्स',
+  language: 'भाषा',
+  appearance: 'दिखावट',
+  logout: 'लॉग आउट',
+  operations: 'संचालन',
+  indents: 'इंडेंट',
+  loading: 'लोडिंग',
+  unloading: 'अनलोडिंग',
+  pod: 'पीओडी',
+  cartOperations: 'कार्ट संचालन',
+},
     languageSelection: [
       'अपनी भाषा चुनें',
       'DOS App में उपयोग के लिए अपनी पसंदीदा भाषा चुनें।',
@@ -727,8 +751,14 @@ function createRegionalTranslation(
   ] = copy.splash;
 
   return {
-    ...en,
-    appDescription: copy.productDescription,
+  ...en,
+
+  appDescription: copy.productDescription,
+
+  navigation: {
+    ...en.navigation,
+    ...copy.navigation,
+  },
     languageSelection: {
       ...en.languageSelection,
       title: selectionTitle,

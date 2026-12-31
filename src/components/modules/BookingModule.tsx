@@ -4,7 +4,9 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  Alert,
+    Alert,
+  ScrollView,
+  RefreshControl,
 } from 'react-native';
 import Geolocation from '@react-native-community/geolocation';
 import {
@@ -42,6 +44,7 @@ const [longitude, setLongitude] =
   const [imageCount, setImageCount] = useState<number>(0);
   const [photos, setPhotos] = useState<string[]>([]);
   const [bookingNo, setBookingNo] = useState<string>('');
+  const [refreshing, setRefreshing] = useState(false);
 
   const requestLocationPermission = useCallback(async () => {
   if (Platform.OS === 'android') {
@@ -58,7 +61,6 @@ console.log(
       PermissionsAndroid.RESULTS.GRANTED
     );
   }
-
   return true;
 }, []);
 
@@ -82,8 +84,7 @@ const getCurrentLocation = useCallback(async () => {
 
     console.log('Before Location Call');
 
-    setTimeout(() => {
-  Geolocation.getCurrentPosition(
+    Geolocation.getCurrentPosition(
   position => {
     console.log(
       'LOCATION SUCCESS = ',
@@ -107,12 +108,11 @@ const getCurrentLocation = useCallback(async () => {
     );
   },
   {
-    enableHighAccuracy: true,
-    timeout: 60000,
-    maximumAge: 10000,
-  }
+  enableHighAccuracy: false,
+  timeout: 15000,
+  maximumAge: 30000,
+}
 );
-}, 1000);
   } catch (err) {
     console.log('Location Exception:', err);
   }
@@ -123,6 +123,28 @@ console.log(
   route.params?.selectedId,
 );
 console.log('UserId:', route.params?.userId);
+// PULL TO REFRESH
+
+const onRefresh = useCallback(async () => {
+  if (refreshing) {
+    return;
+  }
+
+  setRefreshing(true);
+
+  try {
+    console.log('BOOKING REFRESH STARTED');
+
+    await getCurrentLocation();
+
+    console.log('BOOKING REFRESH COMPLETED');
+  } catch (error) {
+    console.log('BOOKING REFRESH ERROR:', error);
+  } finally {
+    setRefreshing(false);
+  }
+}, [refreshing, getCurrentLocation]);
+
 const uploadAllImages = async () => {
   const totalFiles = photos.length;
 
@@ -320,10 +342,7 @@ console.log(
 
 
   useEffect(() => {
-  setTimeout(() => {
-  Alert.alert('Calling Location');
   getCurrentLocation();
-}, 2000);
 
   console.log(
     'Booking Params:',
@@ -350,11 +369,50 @@ console.log('menuCount =', route.params?.menuList?.length);
 }, [getCurrentLocation, route.params]);
 
   return (
-    <View style={[styles.container, AppStyles.root]}>
-      <View style={[styles.card, AppStyles.card]}>
-        
+  <ScrollView
+    style={[styles.container, AppStyles.root]}
+    contentContainerStyle={styles.scrollContent}
+    keyboardShouldPersistTaps="handled"
+    refreshControl={
+      <RefreshControl
+        refreshing={refreshing}
+        onRefresh={onRefresh}
+        colors={[theme.colors.primary]}
+        tintColor={theme.colors.primary}
+      />
+    }
+  >
+    <View style={[styles.card, AppStyles.card]}>
 
-        <View style={styles.detailCard}>
+      {/* TOP NAVIGATION ROW */}
+      <View style={styles.topRow}>
+
+        <Text style={styles.topHeading}>
+          Booking Details
+        </Text>
+
+        <TouchableOpacity
+          style={styles.steelagesNavButton}
+          onPress={() => {
+            navigation.navigate('SteelagesLoading', {
+  ...route.params,
+  jobId: route.params?.selectedId,
+  bookingNo: bookingNo || route.params?.bookingNo,
+              event,
+              capturedPhotos: photos,
+              imageCount,
+              latitude,
+              longitude,
+            });
+          }}>
+          <Text style={styles.steelagesNavText}>
+            Steelages Loading →
+          </Text>
+        </TouchableOpacity>
+
+      </View>
+
+      <View style={styles.detailCard}>
   <Text style={styles.detailText}>
     Doc No : {route.params?.bookingNo}
   </Text>
@@ -469,6 +527,7 @@ console.log('menuCount =', route.params?.menuList?.length);
             Images captured
           </Text>
         </View>
+
         {imageCount > 0 && (
   <TouchableOpacity
   style={[styles.uploadBtn, AppStyles.primaryButton]}
@@ -518,8 +577,8 @@ console.log('menuCount =', route.params?.menuList?.length);
             color={theme.colors.text}
           />
         </TouchableOpacity>
-      </View>
-    </View>
+            </View>
+    </ScrollView>
   );
 };
 
@@ -559,11 +618,16 @@ export default BookingModule;
 function createStyles(theme: AppTheme) {
   return StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: theme.colors.primary,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+  flex: 1,
+  backgroundColor: theme.colors.primary,
+},
+
+scrollContent: {
+  flexGrow: 1,
+  justifyContent: 'center',
+  alignItems: 'center',
+  paddingVertical: 20,
+},
   card: {
     width: '92%',
     backgroundColor: theme.colors.background,
@@ -687,5 +751,33 @@ detailText: {
   marginBottom: 5,
 },
 
+topRow: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  marginBottom: 15,
+},
+
+topHeading: {
+  color: theme.colors.text,
+  fontSize: 16,
+  fontWeight: 'bold',
+  flexShrink: 1,
+},
+
+steelagesNavButton: {
+  paddingHorizontal: 10,
+  paddingVertical: 8,
+  borderRadius: 8,
+  borderWidth: 1,
+  borderColor: theme.colors.primary,
+  backgroundColor: theme.colors.background,
+},
+
+steelagesNavText: {
+  color: theme.colors.primary,
+  fontSize: 12,
+  fontWeight: '600',
+},
   });
 }

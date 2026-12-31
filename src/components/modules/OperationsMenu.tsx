@@ -25,10 +25,7 @@ const OperationsMenu = ({navigation, route}: any) => {
       AppStyles.operationContent,
     ]}>
     <View style={AppStyles.card}>
-      <Text style={AppStyles.title}>CART Operations</Text>
-      <Text style={[AppStyles.mutedText, AppStyles.operationSubtitle]}>
-        Select an operation to view its queue
-      </Text>
+      
       {operations.map(operation => (
         <TouchableOpacity
           key={operation.action}

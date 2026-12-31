@@ -24,8 +24,14 @@ class DosApiClientClass {
     
 
     const normalizedPath = path.replace(/^\/+/, '');
-    const response = await fetch(
-      `${DOS_API_BASE_URL}${normalizedPath}`,
+const normalizedBaseUrl = DOS_API_BASE_URL.replace(/\/+$/, '');
+
+const url = `${normalizedBaseUrl}/${normalizedPath}`;
+
+console.log('DOS API REQUEST URL =', url);
+
+const response = await fetch(url,
+
       {
         ...options,
         headers: {

@@ -10,6 +10,7 @@ import {
   ActivityIndicator,
   StyleSheet,
   ScrollView,
+  RefreshControl,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import VendorService from '../../services/VendorService';
@@ -29,14 +30,18 @@ const VendorVehicleModule = ({
   const styles = useMemo(() => createStyles(theme), [theme]);
   const [jobs, setJobs] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     loadJobs();
   }, []);
 
-const loadJobs = async () => {
+const loadJobs = async (isRefresh = false) => {
   try {
-    setLoading(true);
+    if (!isRefresh) {
+      setLoading(true);
+    }
+
 
 console.log('Route UserId =', userId);
 console.log('Route LocationId =', locationId);
@@ -65,9 +70,31 @@ console.log('=================================');
   } catch (error) {
     console.log('Load Jobs Error:', error);
   } finally {
+  if (!isRefresh) {
     setLoading(false);
   }
+}
 };
+
+const onRefresh = async () => {
+  if (refreshing || loading) {
+    return;
+  }
+
+  setRefreshing(true);
+
+  try {
+    console.log('VENDOR JOBS REFRESH STARTED');
+
+    await loadJobs(true);
+    console.log('VENDOR JOBS REFRESH COMPLETED');
+  } catch (error) {
+    console.log('VENDOR JOBS REFRESH ERROR:', error);
+  } finally {
+    setRefreshing(false);
+  }
+};
+
   const openJob = async (item: any) => {
  try {
    const job = await VendorService.getJobDetails(
@@ -127,6 +154,14 @@ console.log('=================================');
         
 <FlatList
   data={jobs}
+  refreshControl={
+    <RefreshControl
+      refreshing={refreshing}
+      onRefresh={onRefresh}
+      colors={[theme.colors.primary]}
+      tintColor={theme.colors.primary}
+    />
+  }
   keyExtractor={(item, index) => String(item.ID ?? index)}
   renderItem={({item}) => (
     <TouchableOpacity

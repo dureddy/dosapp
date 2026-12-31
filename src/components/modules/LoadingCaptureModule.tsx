@@ -532,16 +532,21 @@ topBar: {
 },
 
 iconButton: {
-  backgroundColor: theme.colors.shadow,
-  paddingHorizontal: 15,
-  paddingVertical: 10,
+  backgroundColor: 'rgba(0, 0, 0, 0.85)',
+  paddingHorizontal: 16,
+  paddingVertical: 12,
   borderRadius: 10,
+  minWidth: 48,
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderWidth: 1,
+  borderColor: 'rgba(255, 255, 255, 0.4)',
 },
 
 iconText: {
-  color: theme.colors.onPrimary,
-  fontSize: 16,
-  fontWeight: '600',
+  color: '#FFFFFF',
+  fontSize: 17,
+  fontWeight: 'bold',
 },
   });
 }

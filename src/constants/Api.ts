@@ -1,11 +1,10 @@
-export const DOS_API_BASE_URL =
-  'https://dosin.apllsa.com/api/';
+export const DOS_API_BASE_URL = 'https://dosinstg.apllsa.com/api';
 
 export const DOS_API_KEY_HEADER = 'DOSApiKey';
 
 export const DOS_API_ENDPOINTS = {
-  appVersion: `${DOS_API_BASE_URL}app-version`,
-  membershipLogin: `${DOS_API_BASE_URL}membership/login`,
+  appVersion: `${DOS_API_BASE_URL}/app-version`,
+  membershipLogin: `${DOS_API_BASE_URL}/membership/login`,
 } as const;
 
 export function createDosApiHeaders(
@@ -18,6 +17,5 @@ export function createDosApiHeaders(
   if (apiKey) {
     headers[DOS_API_KEY_HEADER] = apiKey;
   }
-
   return headers;
 }

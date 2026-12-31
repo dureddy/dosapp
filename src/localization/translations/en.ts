@@ -93,4 +93,17 @@ splash: {
     cancel: 'Cancel',
     continue: 'Continue',
   },
+
+  navigation: {
+  settings: 'Settings',
+  language: 'Language',
+  appearance: 'Appearance',
+  logout: 'Logout',
+  operations: 'Operations',
+  indents: 'Indents',
+  loading: 'Loading',
+  unloading: 'Unloading',
+  pod: 'POD',
+  cartOperations: 'CART Operations',
+},
 };

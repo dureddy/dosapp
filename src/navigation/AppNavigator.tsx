@@ -7,6 +7,7 @@ import LanguageSelectionScreen from '../screens/LanguageSelectionScreen';
 import LoginScreen from '../screens/LoginScreen';
 import SplashScreen from '../screens/SplashScreen';
 import MainScreen from '../screens/MainScreen';
+import {AuthSessionService} from '../services/AuthSessionService';
 
 import type {
   SplashStartupResult,
@@ -58,6 +59,14 @@ export default function AppNavigator({
     );
   }, []);
 
+  const handleLogout = useCallback(async () => {
+  await AuthSessionService.clearSession();
+
+  setSessionParams(null);
+  setStartupNotice('');
+  setCurrentScreen('Login');
+}, []);
+
   if (
     currentScreen ===
     'LanguageSelection'
@@ -81,6 +90,7 @@ export default function AppNavigator({
   return (
     <MainScreen
       sessionParams={sessionParams}
+      onLogout={handleLogout}
     />
   );
 }

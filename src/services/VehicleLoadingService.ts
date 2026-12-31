@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {BASE_URL} from '../api/apiConfig';
+import {DOS_API_BASE_URL as BASE_URL} from '../constants/Api';
 
 
 class VehicleLoadingService {

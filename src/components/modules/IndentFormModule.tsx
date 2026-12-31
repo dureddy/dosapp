@@ -9,6 +9,7 @@ import {
   Alert,
   ActivityIndicator,
   StyleSheet,
+  RefreshControl,
 } from 'react-native';
 
 import {Picker} from '@react-native-picker/picker';
@@ -61,6 +62,38 @@ console.log(
   const [remark, setRemark] = useState('');
   const [productDescription, setProductDescription] = useState('');
   const [saving, setSaving] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = async () => {
+  if (refreshing || saving) {
+    return;
+  }
+
+  setRefreshing(true);
+
+  try {
+    console.log('INDENT FORM REFRESH STARTED');
+
+    // Reset dropdown selections to initial values
+    setShipperId(indentData?.ShipperId || 0);
+    setSourceId(indentData?.SourceId || 0);
+    setDestinationId(indentData?.DestinationId || 0);
+    setVehicleTypeId(indentData?.VehicleTypeId || 0);
+
+    // Clear entered values
+    setLoadtype('');
+    setWt('');
+    setVolume('');
+    setProductDescription('');
+    setRemark('');
+
+    console.log('INDENT FORM REFRESH COMPLETED');
+  } catch (error) {
+    console.log('INDENT FORM REFRESH ERROR:', error);
+  } finally {
+    setRefreshing(false);
+  }
+};
 
   const saveIndent = async () => {
     if (!indentData) {
@@ -202,10 +235,19 @@ finally {
   return (
     <View style={[styles.screen, AppStyles.root]}>
       <ScrollView
-        style={styles.container}
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}>
+  style={styles.container}
+  contentContainerStyle={styles.scrollContent}
+  keyboardShouldPersistTaps="handled"
+  showsVerticalScrollIndicator={false}
+  refreshControl={
+    <RefreshControl
+      refreshing={refreshing}
+      onRefresh={onRefresh}
+      enabled={!saving}
+      colors={[theme.colors.primary]}
+      tintColor={theme.colors.primary}
+    />
+  }>
 
         {/* FORM CARD */}
         <View style={[styles.card, AppStyles.card]}>

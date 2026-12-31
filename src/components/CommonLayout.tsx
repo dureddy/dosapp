@@ -4,6 +4,8 @@ import {StatusBar, Text, TouchableOpacity, View} from 'react-native';
 import {createAppStyles} from '../styles/AppStyles';
 import {useSystemTheme} from '../styles/Theme';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import AppSettings from './AppSettings';
+import {useLanguage} from '../localization/LanguageContext';
 
 type MainTab = 'operations' | 'indents';
 
@@ -18,12 +20,9 @@ interface CommonLayoutProps {
   onBack?: () => void;
   onSelectTab?: (tab: MainTab) => void;
   isCustomer?: boolean;
+  onLogout?: () => Promise<void>;
 }
 
-const tabs: {id: MainTab; label: string}[] = [
-  {id: 'operations', label: 'Operations'},
-  {id: 'indents', label: 'Indents'},
-];
 
 const CommonLayout = ({
   children,
@@ -36,9 +35,27 @@ const CommonLayout = ({
   onBack,
   onSelectTab,
   isCustomer = false,
+  onLogout,
 }: CommonLayoutProps) => {
   const theme = useSystemTheme();
-  const styles = useMemo(() => createAppStyles(theme), [theme]);
+
+const {translations} = useLanguage();
+
+const styles = useMemo(
+  () => createAppStyles(theme),
+  [theme],
+);
+
+const tabs: {id: MainTab; label: string}[] = [
+  {
+    id: 'operations',
+    label: translations.navigation.operations,
+  },
+  {
+    id: 'indents',
+    label: translations.navigation.indents,
+  },
+];
 
   return (
   <SafeAreaView
@@ -57,10 +74,30 @@ const CommonLayout = ({
                 accessibilityLabel="Go back"
                 onPress={onBack}
                 style={styles.backButton}>
-                <Text style={styles.backButtonText}>‹</Text>
+                <Text
+  style={[
+    styles.backButtonText,
+    {
+      color: '#FFFFFF',
+      fontSize: 30,
+      fontWeight: 'bold',
+    },
+  ]}>
+  {'‹'}
+</Text>
               </TouchableOpacity>
             ) : null}
-            <Text style={styles.headerTitle}>{title}</Text>
+            <View style={{flex: 1}}>
+  <Text
+    style={styles.headerTitle}
+    numberOfLines={1}>
+    {title}
+  </Text>
+</View>
+
+{onLogout && (
+  <AppSettings onLogout={onLogout} />
+)}
           </View>
           {subtitle ? (
             <Text style={styles.headerSubtitle}>{subtitle}</Text>
@@ -100,8 +137,28 @@ const CommonLayout = ({
         <View style={styles.content}>{children}</View>
       </>
     ) : (
-      <View style={styles.bareLayout}>{children}</View>
+  <View style={{flex: 1}}>
+    {onLogout && (
+      <View
+        style={{
+          position: 'absolute',
+          top: 8,
+          right: 12,
+          zIndex: 100,
+          elevation: 10,
+          backgroundColor: theme.colors.surface,
+          borderRadius: 12,
+        }}>
+        <AppSettings onLogout={onLogout} />
+      </View>
     )}
+
+    <View style={styles.bareLayout}>
+      {children}
+    </View>
+  </View>
+)}
+
   </SafeAreaView>
   );
 };
